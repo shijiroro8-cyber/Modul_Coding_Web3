@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>web pertama angga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>halo, saya anggalesmana!</h1>
+    <h2>calon web3 developer</h2>
+</header>
+<hr>
+<main><p>hari ini tanggal 26 desember 2026 adalah <strong>Hari ke-1</strong> saya belajar coding dari nol. </p>
+<p>saya akan belajar konsisten 1-2 jam setiap hari.<br>target saya adalah menguasai <em>HTML, CSS, JavaScript, dan solidity</em>.</p>
+<hr>
+<section>
+    <h3>Harga Kripto live (USD)</h3>
+    <p>Bitcoin (BTC): <strong id="harga-btc"><memuat...></memuat></strong></p>
+    <p>Ethereum (ETH): <strong id="harga-eth"><memuat...></memuat></strong></p>
+    <p>Solana (SOL): <strong id="harga-sol"><memuat...></memuat></strong></p>
+    <button id="refreshHarga">Refresh Harga</button>
+</section>
+<section>
+    <h3>Kalkulator portofolio kripto</h3>
+    <label>jumlah BTC:</label><br>
+    <input type="number" id="jumlah-btc" placeholder="contoh: 0.5"><br><br>
+
+    <label>jumlah ETH:</label><br>
+    <input type="number" id="jumlah-eth" placeholder="contoh: 2"><br><br>
+
+    <label>jumlah SOL:</label><br>
+    <input type="number" id="jumlah-sol" placeholder="contoh: 10"><br><br>
+
+    <button id="btnHitung">Hitung dan simpan Portofolio</button>
+    <p>Total nilai aset: <strong id="totalUSD">$0</strong> (<span id="totalKoin">0</span> koin)</p>
+    <p>Total nilai aset (IDR): <strong id="totalIDR">0</strong></p>
+</section>
+<div class="wadah-flex">
+    <section class="kartu">
+        <h3>profil saya</h3>
+        <p>Nama saya Angga Lesmana, saya lahir di subang pada tanggal 27 juli 2003. Saya adalah seorang calon web3 developer yang sedang belajar coding dari nol.</p>
+    </section>
+    <section class="kartu">
+        <h3>motivasi saya</h3>
+        <p>Motivasi saya belajar coding adalah untuk mengubah hidup saya dan keluarga saya menjadi lebih baik. Saya ingin menjadi seorang web3 developer yang sukses dan bisa membantu orang lain melalui teknologi.</p>
+    </section>
+</div>
+<hr>
+<div class="wadah-flex">
+<section class="kartu">
+<h3>tujuan saya</h3>
+<ol>
+    <li>Membeli rumah untuk istri saya.</li>
+    <li>Membiayai pendidikan adik saya.</li>
+    <li>Mempunyai bisnis peternakan dan kos kosan.</li>
+</ol>
+</section>
+<section class="kartu">
+    <h3>urutan belajar saya</h3>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Solidity</li>
+</ul>
+</section>
+</div>
+<hr>
+<h3>sumber belajar dan gambar</h3>
+<p>website belajar web3: <a href="https://updraft.cyfrin.io" target="_blank">Cyfrin updraft</a></p>
+<img src="https://picsum.photos/300/200" alt="gambar inspirasi belajar "width="250">
+<hr>
+<h3>hubungi saya</h3>
+<section>
+    <form id="formKontak">
+        <label>Nama anda:</label><br>
+        <input id="nama" type="text" placeholder="Nama anda"><br><br>
+
+    <label>Email:</label><br>
+    <input id="email" type="email" placeholder="Email anda"><br><br>
+
+        <label>Pesan:</label><br>
+        <input id="pesan" type="text" placeholder="Pesan anda"><br><br>
+
+        <button type="submit">Kirim</button>
+    </form>
+    <p id="statusPesan"></p>
+</section>
+</main>
+<footer>
+    <p>&copy; 2026 Angga Lesmana - Calon web3 developer. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
