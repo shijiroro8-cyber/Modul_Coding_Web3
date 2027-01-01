@@ -111,20 +111,43 @@ const inputEmail = document.querySelector("#email");
 const inputPesan = document.querySelector("#pesan");
 const statusPesan = document.querySelector("#statusPesan");
 
-formKontak.addEventListener("submit", (e) => {
+formKontak.addEventListener("submit", async (e) => {
     e.preventDefault(); // Mencegah browser refresh otomatis!
 
     const nama = inputNama.value;
     const email = inputEmail.value;
     const pesan = inputPesan.value;
 
-    if (nama ==="" || email === "" || pesan === "") {
+    if (nama === "" || email === "" || pesan === "") {
         statusPesan.textContent = "Silakan isi semua field.";
         statusPesan.style.color = "red";
-    } else {
-        statusPesan.textContent = `Terima kasih, ${nama}! Pesan Anda telah dikirim.`;
-        statusPesan.style.color = "green";
-        formKontak.reset(); // kosongkan form setelah submit
+        return;
+    }
+
+    statusPesan.textContent = "Mengirim pesan...";
+    statusPesan.style.color = "#1e3a8a";
+
+    try {
+        const res = await fetch("https://formspree.io/f/xqpbjnqz", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({ nama, email, pesan })
+        });
+
+        if (res.ok) {
+            statusPesan.textContent = `Terima kasih, ${nama}! Pesan Anda sudah terkirim ke email Angga.`;
+            statusPesan.style.color = "green";
+            formKontak.reset();
+        } else {
+            statusPesan.textContent = "Gagal mengirim pesan, coba lagi nanti.";
+            statusPesan.style.color = "red";
+        }
+    } catch (error) {
+        statusPesan.textContent = "Terjadi gangguan koneksi, coba lagi.";
+        statusPesan.style.color = "red";
     }
 });
 
